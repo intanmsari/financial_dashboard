@@ -103,25 +103,30 @@ def revenue_trend(symbol: str, financials: pd.DataFrame):
 
     data_sample = financials[['date', 'revenue']].dropna()
 
-    prompt = """
-    Anda adalah seorang programmer yang ahli dalam visualisasi data. 
-    Berikut adalah data pendapatan perusahaan :
-    {data_sample}
-    Buat sebuah script Python menggunakan matlotlib untuk menghasilkan line plot.
-    Intrsuksi :
-    1. Sumbu x adalah 'date'
-    2. Sumbu Y adalah 'revenue'
-    3. Judul yang tepat untuk line plot
-    4. Berikan highlight untuk posisi revenue yang tinggi dan yang rendah, agar terlihat pada line plot.
+    prompt = f"""
 
-    Tulis hanya kode python yang bisa langsung diekskusi tanpa menjelaskan apapun.
+    Anda adalah seorang programmer Python yang ahli dalam visualisasi data.
+
+    Berikut adalah data perdapatan perusahaan:
+
+    {data_sample}
+
+    Buat sebuah skrip Python menggunakan matplotlib untuk menghasilkan line plot. 
+    Instruksi:
+    - Sumbu X adalah 'date'
+    - Sumbu Y adalah 'revenue'
+    - PENTING: Simpan plot ke dalam variabel bernama `fig`. Contoh: `fig, ax = plt.subplots()`
+
+    Tulis HANYA kode Python yang bisa langsung dieksekusi. Jangan sertakan penjelasan apapun.
+    
+
     """
     code = clean_python_code(llm.invoke(prompt).content)
 
     with st.expander("📊 Visualisasi Tren Pendapatan"):
         exec_locals = {}
         exec(code, {}, exec_locals)
-       # st.pyplot(exec_locals["fig"])
+        st.pyplot(exec_locals["fig"])
 
 
 def trend_analysis(financials: pd.DataFrame):
@@ -172,3 +177,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
